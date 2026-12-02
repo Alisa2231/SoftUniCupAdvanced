@@ -35,7 +35,8 @@ PROJECT_APPS = [
     'games',
     'players',
     'teams',
-    'common'
+    'common',
+    'gallery',
 ]
 
 INSTALLED_APPS = [

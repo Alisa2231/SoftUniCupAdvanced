@@ -28,5 +28,6 @@ urlpatterns = [
     path('teams/', include('teams.urls')),
     path('players/', include('players.urls')),
     path('games/', include('games.urls')),
+    path('gallery/', include('gallery.urls')),
     # path('test-404/', page_not_found, {'exception': Exception('Page not found')}),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

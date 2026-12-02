@@ -1,0 +1,16 @@
+{% extends 'common/base.html' %}
+{% load static %}
+
+{% block content %}
+    <h1>Gallery</h1>
+    {% for photo in photos %}
+        <p>ID: {{ photo.id }}</p>
+        <p>Photo: <img src="{{ photo.photo.url }}" alt="photo image..."></p>
+        <p>Tagged players: {{ photo.tagged_players }}</p>
+        <p>Tagged teams: {{ photo.tagged_teams }}</p>
+        <p>Game: {{ photo.game }}</p>
+        <p>Created at: {{ photo.created_at }}</p>
+        <p>Updated at: {{ photo.updated_at }}</p>
+
+    {% endfor %}
+{% endblock %}
