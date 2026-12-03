@@ -41,6 +41,7 @@
                         {% endif %}
                     </label>
                     {{ field }}
+                    {% if field.help_text %}<p><small>{{ field.help_text }}</small></p>{% endif %}
                     {% for error in field.errors %}
                         <div class="invalid-feedback d-block">
                             {{ error }}

@@ -29,6 +29,11 @@ class TeamBaseForm(forms.ModelForm):
             'coach_image': 'Coach image',
         }
 
+        help_texts = {
+            'coach_image': 'Maximum file size: 10 MB.',
+            'logo': 'Maximum file size: 10 MB.',
+        }
+
         error_messages = {
             'name': {'required': 'Team Name is a required field.'},
             'city': {'required': 'Team City is a required field.'},

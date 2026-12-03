@@ -193,7 +193,7 @@
         {{ form.image }}
 
         <small class="field-help">
-            Add a photo to personalize the player's profile.
+            {{ form.image.help_text }}
         </small>
 
         {% for error in form.image.errors %}

@@ -1,14 +1,13 @@
 {% extends 'common/base.html' %}
-{% load static %}
-
 {% block content %}
-    <h1>Update Photo</h1>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {% for field in form %}
-            <p>{{ field.label }}</p>
-            <p>{{ field }}</p>
-        {% endfor %}
-        <button type="submit" class="btn btn-primary">Update Photo</button>
+<section class="gallery-page"><div class="gallery-container">
+  <header class="gallery-form-heading"><i class="bi bi-pencil-square"></i><h1>Edit Photo Details</h1><p>Update the tags associated with your tournament photo.</p></header>
+  <div class="gallery-edit-grid">
+    <div class="gallery-preview"><img src="{{ object.photo.url }}" alt="Original tournament photo"><p><i class="bi bi-lock me-1"></i>The original image cannot be changed.</p></div>
+    <form method="post" class="gallery-form">{% csrf_token %}<h2>Photo tags</h2>{% include 'gallery/photo_fields.html' %}
+      <div class="gallery-actions"><a class="btn btn-outline-light" href="{% url 'gallery:gallery' %}">Cancel</a><button type="submit" class="btn btn-accent">Save Changes</button></div>
+      {% if perms.gallery.delete_photo %}<div class="gallery-delete-link"><a href="{% url 'gallery:delete-photo' object.pk %}"><i class="bi bi-trash me-2"></i>Delete Photo</a></div>{% endif %}
     </form>
+  </div>
+</div></section>
 {% endblock %}

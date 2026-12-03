@@ -1,6 +1,7 @@
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
+from common.validators import validate_file_size
 from players.validators import min_age, max_age
 
 
@@ -38,7 +39,7 @@ class Player(models.Model):
     preferred_foot = models.CharField(max_length=1, choices = PreferredFoot, null=True, blank=True)
     height = models.PositiveIntegerField(validators=[MinValueValidator(0)], null=True, blank=True)
     # weight = models.PositiveIntegerField(null=True, blank=True)
-    image = models.ImageField(upload_to='players/', null=True, blank=True)
+    image = models.ImageField(upload_to='players/', null=True, blank=True, validators=[validate_file_size])
     # slug = models.SlugField(unique=True, editable=False)
     team = models.ForeignKey('teams.Team', on_delete=models.CASCADE, related_name='players', editable=False)
 

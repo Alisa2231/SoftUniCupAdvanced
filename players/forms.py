@@ -32,6 +32,7 @@ class PlayerBaseForm(forms.ModelForm):
         }
         help_texts = {
             'shirt_number': 'Must be unique in the team',
+            'image': "Add a photo to personalize the player's profile. Maximum file size: 10 MB.",
         }
         error_messages = {
             'first_name': {'required': "Please enter player's first name"},

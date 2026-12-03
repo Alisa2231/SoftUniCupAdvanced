@@ -1,6 +1,11 @@
 {% extends 'common/base.html' %}
-{% load static %}
-
 {% block content %}
-    <h1>Delete photo</h1>
+<section class="gallery-page gallery-delete-page"><div class="gallery-form-container">
+  <header class="gallery-form-heading"><i class="bi bi-exclamation-triangle"></i><h1>Delete Photo?</h1><p>This action cannot be undone.</p></header>
+  <form method="post" class="gallery-form gallery-delete-form">{% csrf_token %}
+    <img src="{{ photo.photo.url }}" alt="Photo to be deleted">
+    <h2>Remove this tournament memory?</h2><p>The photo and its tags will be removed from the gallery. Tagged teams, players and games will not be deleted.</p>
+    <div class="gallery-actions"><a class="btn btn-outline-light" href="{% url 'gallery:update-photo' photo.pk %}">Cancel</a><button class="btn btn-danger" type="submit"><i class="bi bi-trash me-2"></i>Delete Photo</button></div>
+  </form>
+</div></section>
 {% endblock %}

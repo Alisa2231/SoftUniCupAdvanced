@@ -3,18 +3,19 @@ from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
 
+from common.validators import validate_file_size
 from teams.validators import up_to_current_year
 
 
 class Team(models.Model):
     name = models.CharField(max_length=100)
     city = models.CharField(max_length=100)
-    logo = models.ImageField(upload_to='teams/logos/', null=True, blank=True)
+    logo = models.ImageField(upload_to='teams/logos/', null=True, blank=True, validators=[validate_file_size])
     established_year = models.PositiveIntegerField(validators=[MinValueValidator(1860), up_to_current_year], null=True, blank=True)
     coach_name = models.CharField(max_length=100)
     coach_email = models.EmailField(null=True, blank=True)
     coach_phone_number = models.CharField(null=True, blank=True)
-    coach_image = models.ImageField(upload_to='teams/coaches/', null=True, blank=True)
+    coach_image = models.ImageField(upload_to='teams/coaches/', null=True, blank=True, validators=[validate_file_size])
     slug = models.SlugField(max_length=100, unique=True, editable=False)
     # points = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)

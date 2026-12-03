@@ -2466,6 +2466,8 @@
     outline-offset: 3px;
 }
 
+small { display:block; margin-top:6px; font-size:.8rem; }
+
 /* Responsive */
 
 @media (max-width: 576px) {
