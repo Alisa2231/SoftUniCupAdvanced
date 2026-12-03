@@ -37,6 +37,7 @@ PROJECT_APPS = [
     'teams',
     'common',
     'gallery',
+    'accounts'
 ]
 
 INSTALLED_APPS = [
@@ -133,6 +134,12 @@ STATICFILES_DIRS = [BASE_DIR / 'static',]
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
+LOGIN_URL = 'accounts:login'
+
+AUTH_USER_MODEL = 'accounts.SoftUniCupUser'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

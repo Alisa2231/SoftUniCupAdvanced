@@ -1,0 +1,59 @@
+/* SoftUni Cup — accounts */
+.account-page { background:#f5f7fa; min-height:70vh; padding:56px 18px 72px; }
+.account-heading { text-align:center; margin:0 auto 28px; color:#17243a; }
+.account-heading h1 { font-size:clamp(1.9rem,4vw,2.7rem); font-weight:800; margin:12px 0 6px; }
+.account-heading p { color:#64748b; margin:0; }
+.account-icon { display:inline-grid; place-items:center; width:60px; height:60px; border-radius:17px; background:#17243a; color:var(--pitch-green); font-size:1.7rem; }
+.account-card,.account-profile { max-width:660px; margin:auto; }
+.account-card { background:#111c2e; color:#e4edf7; padding:clamp(22px,5vw,36px); border-radius:20px; box-shadow:0 16px 40px #17243a20; }
+.account-login { max-width:480px; }
+.account-card h2,.account-info h2 { font-size:1.3rem; font-weight:750; padding-bottom:16px; margin:0 0 22px; border-bottom:1px solid #394a61; }
+.account-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.account-field { grid-column:1/-1; min-width:0; }
+.account-half { grid-column:span 1; }
+.account-field label { display:block; font-size:.9rem; font-weight:600; margin-bottom:6px; }
+.account-required { color:var(--pitch-green); }
+.account-field input:not([type=hidden]),.account-field select { display:block; width:100%; min-height:46px; border:1px solid #42536b; background:#19263a; color:#f4f7fb; border-radius:9px; padding:10px 12px; font:inherit; color-scheme:dark; }
+.account-field input:focus,.account-field select:focus { outline:2px solid var(--pitch-green); outline-offset:2px; }
+.account-field input::placeholder { color:#aebacc; }
+.account-help { font-size:.79rem; color:#b5c3d6; margin-top:7px; overflow-wrap:anywhere; }
+.account-help ul { padding-left:19px; margin:5px 0 0; }
+.account-errors { color:#ffd0d0; background:#682e38; border-radius:8px; padding:8px 12px; margin:8px 0; font-size:.85rem; }
+.account-errors ul { margin:0; padding-left:18px; }
+.account-notice { display:flex; gap:10px; align-items:flex-start; background:#19263a; border:1px solid #394a61; border-radius:10px; padding:13px; font-size:.86rem; margin:22px 0; }
+.account-notice i { color:var(--pitch-green); flex-shrink:0; }
+.account-submit { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; border:0; border-radius:9px; background:var(--pitch-green); color:#17243a; font-weight:750; padding:12px 16px; margin-top:22px; text-decoration:none; transition:background .2s; }
+.account-submit:hover { background:#a5e657; color:#17243a; }
+.account-submit:focus-visible,.account-cancel:focus-visible,.account-bottom a:focus-visible { outline:2px solid #7da83f; outline-offset:4px; }
+.account-bottom { text-align:center; color:#b5c3d6; font-size:.9rem; margin:22px 0 0; }
+.account-bottom a { color:var(--pitch-green); font-weight:650; }
+.account-cancel { display:block; text-align:center; color:#c6d2e3; margin-top:15px; }
+.account-cancel:hover { color:var(--pitch-green); }
+.account-profile-banner { display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding:28px; background:#17243a; color:#fff; border-radius:18px; }
+.account-avatar { display:grid; place-items:center; width:76px; height:76px; flex-shrink:0; border-radius:50%; background:var(--pitch-green); color:#17243a; font-size:1.8rem; font-weight:800; }
+.account-identity { flex:1; min-width:0; overflow-wrap:anywhere; }
+.account-identity h2 { font-size:1.55rem; margin:0; font-weight:750; }
+.account-identity p { color:#b5c3d6; margin:3px 0 8px; }
+.account-roles { display:flex; flex-wrap:wrap; gap:6px; }
+.account-roles span { background:var(--pitch-green); color:#17243a; padding:3px 10px; border-radius:5px; font-size:.72rem; text-transform:uppercase; font-weight:750; }
+.account-member { flex-basis:100%; color:#b5c3d6; font-size:.85rem; margin:0; }
+.account-info { background:#fff; border:1px solid #e1e6ee; border-radius:16px; padding:26px; margin-top:18px; color:#17243a; }
+.account-info h2 { border-color:#e1e6ee; }
+.account-info dl { margin:0; }
+.account-info dl div { display:flex; justify-content:space-between; gap:15px; padding:12px 0; border-bottom:1px solid #edf0f4; }
+.account-info dt { color:#64748b; font-size:.9rem; font-weight:500; }
+.account-info dd { margin:0; text-align:right; min-width:0; overflow-wrap:anywhere; font-weight:600; }
+.account-info .account-notice { background:#f3f6f9; border-color:#e1e6ee; color:#516075; }
+.account-info .account-notice i { color:#52782b; }
+.account-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+.account-stats a { display:flex; flex-direction:column; align-items:center; padding:22px 10px; background:#fff; border:1px solid #e1e6ee; border-radius:14px; color:#17243a; }
+.account-stats a:hover { border-color:#7da83f; }
+.account-stats i { color:#648d2d; font-size:1.5rem; }
+.account-stats strong { font-size:1.8rem; }
+.account-stats span { font-size:.85rem; color:#64748b; text-align:center; }
+.site-header .account-nav-user { max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.site-header .account-nav-menu { background:#17243a; border:1px solid #394a61; }
+.site-header .account-nav-menu .dropdown-item { color:#e4edf7; padding:9px 16px; }
+.site-header .account-nav-menu .dropdown-item:hover,.site-header .account-nav-menu .dropdown-item:focus { background:#26364b; color:var(--pitch-green); }
+.site-header .account-nav-menu .dropdown-divider { border-color:#394a61; }
+@media(max-width:575px) { .account-page { padding:34px 12px 48px; } .account-half { grid-column:1/-1; } .account-profile-banner,.account-info { padding:20px; } .account-info dl div { flex-direction:column; gap:4px; } .account-info dd { text-align:left; } }

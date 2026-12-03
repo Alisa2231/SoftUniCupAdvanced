@@ -1,0 +1,16 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<section class="account-page">
+    <div class="account-heading"><span class="account-icon"><i class="bi bi-person-plus-fill"></i></span><h1>Join SoftUni Cup</h1><p>Become part of our football community.</p></div>
+    <div class="account-card">
+        <h2>Create your account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% include 'accounts/account_fields.html' %}
+            <div class="account-notice"><i class="bi bi-info-circle"></i><span>All new accounts receive Guest permissions. Coach and Staff roles require administrator approval.</span></div>
+            <button class="account-submit" type="submit">Create Account <i class="bi bi-arrow-right"></i></button>
+        </form>
+        <p class="account-bottom">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}

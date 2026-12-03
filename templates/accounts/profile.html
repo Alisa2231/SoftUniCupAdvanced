@@ -1,0 +1,74 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<section class="account-page">
+    <div class="account-heading"><h1>My Profile</h1><p>Your SoftUni Cup account at a glance.</p></div>
+    <div class="account-profile">
+        <div class="account-profile-banner">
+            <div class="account-avatar">
+                {% if profile_user.first_name or profile_user.last_name %}
+                    {{ profile_user.first_name|first|upper }}{{ profile_user.last_name|first|upper }}
+                {% else %}{{ profile_user.username|first|upper }}
+                {% endif %}
+            </div>
+            <div class="account-identity">
+                <h2>{{ profile_user.get_full_name|default:profile_user.username }}</h2>
+                <p>@{{ profile_user.username }}</p>
+                <div class="account-roles">
+                    {% for group in profile_user.groups.all %}
+                        <span>{{ group.name }}</span>
+                    {% empty %}
+                        <span>{% if profile_user.is_superuser %}Administrator{% else %}No assigned group{% endif %}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <p class="account-member">
+                <i class="bi bi-calendar3"></i>
+                Member since {{ profile_user.date_joined|date:'F Y' }}
+            </p>
+        </div>
+        <div class="account-info">
+            <h2>Account information</h2>
+            <dl>
+                <div>
+                    <dt>Email address</dt>
+                    <dd>{{ profile_user.email|default:'Not provided' }}</dd>
+                </div>
+                <div>
+                    <dt>Requested role</dt>
+                    <dd>{{ profile_user.get_requested_role_display }}</dd>
+                </div>
+                <div>
+                    <dt>Assigned groups</dt>
+                    <dd>
+                        {% for group in profile_user.groups.all %}
+                            {{ group.name }}
+                            {% if not forloop.last %}
+                                ,
+                            {% endif %}
+                        {% empty %}
+                            None
+                        {% endfor %}
+                    </dd>
+                </div>
+            </dl>
+            <div class="account-notice">
+                <i class="bi bi-info-circle"></i>
+                <span>Your actual permissions depend on the groups assigned by the administrator, not your requested role.</span>
+            </div>
+            <a class="account-submit" href="{% url 'accounts:update_profile' pk=profile_user.pk %}">
+                <i class="bi bi-pencil-square"></i> Edit Profile</a>
+        </div>
+{#        <div class="account-stats">#}
+{#            <a href="{% url 'gallery:gallery' %}">#}
+{#                <i class="bi bi-images"></i>#}
+{#                <strong>{{ profile_user.user_photos.count }}</strong>#}
+{#                <span>Uploaded photos</span></a>#}
+{#            <a href="{% url 'teams:list' %}">#}
+{#                <i class="bi bi-shield"></i>#}
+{#                <strong>{{ profile_user.owned_teams.count }}</strong>#}
+{#                <span>Managed teams</span>#}
+{#            </a>#}
+{#        </div>#}
+    </div>
+</section>
+{% endblock %}

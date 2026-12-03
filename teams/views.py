@@ -16,6 +16,10 @@ class AddTeamView(CreateView):
     def get_success_url(self):
         return reverse('teams:details', kwargs={'slug': self.object.slug})
 
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
+
 class TeamListView(ListView):
     template_name = 'teams/team_list.html'
     extra_context = {'page_title': 'Teams | SoftUni Cup'}

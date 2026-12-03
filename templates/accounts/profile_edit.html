@@ -1,0 +1,15 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<section class="account-page">
+    <div class="account-heading"><span class="account-icon"><i class="bi bi-pencil-square"></i></span><h1>Edit Profile</h1><p>Keep your account information up to date.</p></div>
+    <div class="account-card"><h2>Personal information</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% include 'accounts/account_fields.html' %}
+            <div class="account-notice"><i class="bi bi-info-circle"></i><span>Changing your requested role does not change your assigned permissions.</span></div>
+            <button class="account-submit" type="submit">Save Changes <i class="bi bi-check-lg"></i></button>
+            <a class="account-cancel" href="{% url 'accounts:profile' pk=object.pk %}">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

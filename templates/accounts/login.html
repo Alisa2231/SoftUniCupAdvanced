@@ -1,0 +1,16 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<section class="account-page">
+    <div class="account-heading"><span class="account-icon"><i class="bi bi-person-circle"></i></span><h1>Welcome back</h1><p>Sign in and stay connected to the tournament.</p></div>
+    <div class="account-card account-login">
+        <h2>Log in to SoftUni Cup</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% include 'accounts/account_fields.html' %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <button class="account-submit" type="submit">Log in <i class="bi bi-arrow-right"></i></button>
+        </form>
+        <p class="account-bottom">New to SoftUni Cup? <a href="{% url 'accounts:registration' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

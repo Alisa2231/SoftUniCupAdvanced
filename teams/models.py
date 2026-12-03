@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.utils import timezone
@@ -6,6 +7,7 @@ from django.utils.text import slugify
 from common.validators import validate_file_size
 from teams.validators import up_to_current_year
 
+UserModel = get_user_model()
 
 class Team(models.Model):
     name = models.CharField(max_length=100)
@@ -19,6 +21,7 @@ class Team(models.Model):
     slug = models.SlugField(max_length=100, unique=True, editable=False)
     # points = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    owner = models.ForeignKey(UserModel, on_delete=models.SET_NULL, null=True, editable=False, related_name='owned_teams')
 
     # games_played = models.PositiveIntegerField(default=0)
     # games_won = models.PositiveIntegerField(default=0)
