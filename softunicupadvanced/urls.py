@@ -30,5 +30,6 @@ urlpatterns = [
     path('games/', include('games.urls')),
     path('gallery/', include('gallery.urls')),
     path('accounts/', include('accounts.urls')),
+    path('api/', include('api.urls')),
     # path('test-404/', page_not_found, {'exception': Exception('Page not found')}),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
