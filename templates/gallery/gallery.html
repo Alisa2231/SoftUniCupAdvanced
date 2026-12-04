@@ -1,21 +1,24 @@
 {% extends 'common/base.html' %}
+{% load permission_tags %}
+
 {% block content %}
 <section class="gallery-page">
   <div class="gallery-container">
     <header class="gallery-heading">
       <div><h1><i class="bi bi-images"></i> Gallery</h1><p>Relive the best moments of the SoftUni Cup.</p></div>
-      {% if user.is_authenticated %}<a class="btn btn-accent" href="{% url 'gallery:add-photo' %}"><i class="bi bi-plus-lg me-2"></i>Add Photo</a>{% endif %}
+      {% if perms.gallery.add_photo %}<a class="btn btn-accent" href="{% url 'gallery:add-photo' %}"><i class="bi bi-plus-lg me-2"></i>Add Photo</a>{% endif %}
     </header>
     <div class="gallery-grid">
       {% for photo in photos %}
         <article class="gallery-card">
-          {% if user.is_authenticated and perms.gallery.change_photo and user == photo.owner or user.is_authenticated and can_manage_all_photos %}
-            <a class="gallery-image-link" href="{% url 'gallery:update-photo' photo.pk %}" aria-label="Edit photo {{ photo.pk }}">
-              <img src="{{ photo.photo.url }}" alt="Tournament photo" loading="lazy"><span class="gallery-edit"><i class="bi bi-pencil-fill"></i> Edit</span>
-            </a>
-          {% else %}
-            <div class="gallery-image"><img src="{{ photo.photo.url }}" alt="Tournament photo" loading="lazy"></div>
-          {% endif %}
+            {% can_manage user photo.owner as can_manage_photo %}
+            {% if perms.gallery.change_photo and can_manage_photo %}
+                <a class="gallery-image-link" href="{% url 'gallery:update-photo' photo.pk %}" aria-label="Edit photo {{ photo.pk }}">
+                  <img src="{{ photo.photo.url }}" alt="Tournament photo" loading="lazy"><span class="gallery-edit"><i class="bi bi-pencil-fill"></i> Edit</span>
+                </a>
+            {% else %}
+                <div class="gallery-image"><img src="{{ photo.photo.url }}" alt="Tournament photo" loading="lazy"></div>
+            {% endif %}
           <div class="gallery-meta">
             {% if photo.game %}<strong><i class="bi bi-trophy me-1"></i>{{ photo.game }}</strong>{% endif %}
             {% for team in photo.tagged_teams.all %}<span class="gallery-tag"><i class="bi bi-shield"></i> {{ team }}</span>{% endfor %}
@@ -24,7 +27,7 @@
           </div>
         </article>
       {% empty %}
-        <div class="gallery-empty"><i class="bi bi-camera"></i><h2>No photos yet</h2><p>The best moments are still to come!</p>{% if user.is_authenticated %}<a href="{% url 'gallery:add-photo' %}" class="btn btn-accent">Share the first photo</a>{% endif %}</div>
+        <div class="gallery-empty"><i class="bi bi-camera"></i><h2>No photos yet</h2><p>The best moments are still to come!</p>{% if perms.gallery.add_photo %}<a href="{% url 'gallery:add-photo' %}" class="btn btn-accent">Share the first photo</a>{% endif %}</div>
       {% endfor %}
     </div>
   </div>

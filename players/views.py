@@ -1,11 +1,11 @@
 from django.contrib.auth.decorators import login_required, permission_required
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
 from django.views.generic import CreateView, UpdateView, DeleteView, DetailView
 
-from common.mixins import UserIsTeamOwnerMixin
+# from common.mixins import UserIsTeamOwnerMixin
 from players.forms import PlayerAddForm, PlayerUpdateForm
 from players.models import Player
 from teams.models import Team
@@ -27,7 +27,7 @@ from teams.models import Team
 #     context = {'form': form, 'team': team, 'page_title': f'Add Player to {team.name} | SoftUni Cup'}
 #     return render(request, 'players/add_player.html', context)
 
-class PlayerAddView(LoginRequiredMixin, PermissionRequiredMixin, UserIsTeamOwnerMixin, CreateView):
+class PlayerAddView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin, CreateView):
     model = Player
     form_class = PlayerAddForm
     template_name = 'players/add_player.html'
@@ -36,6 +36,15 @@ class PlayerAddView(LoginRequiredMixin, PermissionRequiredMixin, UserIsTeamOwner
     def get_team(self):
         return get_object_or_404(
             Team, slug=self.kwargs['team_slug']
+        )
+
+    def test_func(self):
+        user = self.request.user
+
+        return (
+                user.is_superuser
+                or user.groups.filter(name='Staff').exists()
+                or user.pk == self.get_team().owner_id
         )
 
     def get_form_kwargs(self):

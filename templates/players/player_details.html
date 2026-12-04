@@ -1,4 +1,5 @@
 {% extends 'common/base.html' %}
+{% load permission_tags %}
 
 {% block content %}
 <div class="player-details-page">
@@ -64,17 +65,23 @@
             </div>
 
             <div class="player-profile-actions">
-                <a href="{% url 'players:update' team_slug=team.slug pk=player.pk %}"
-                   class="player-action-btn player-edit-btn">
-                    <i class="bi bi-pencil-square"></i>
-                    Update Player Details
-                </a>
+                {% can_manage user player.team.owner as can_manage_player %}
 
-                <a href="{% url 'players:delete' team_slug=team.slug pk=player.pk %}"
-                   class="player-action-btn player-delete-btn">
-                    <i class="bi bi-trash3"></i>
-                    Delete Player
-                </a>
+                {% if perms.players.change_player and can_manage_player %}
+                    <a href="{% url 'players:update' team_slug=team.slug pk=player.pk %}"
+                       class="player-action-btn player-edit-btn">
+                        <i class="bi bi-pencil-square"></i>
+                        Update Player Details
+                    </a>
+                {% endif %}
+
+                {% if perms.players.delete_player and can_manage_player %}
+                    <a href="{% url 'players:delete' team_slug=team.slug pk=player.pk %}"
+                       class="player-action-btn player-delete-btn">
+                        <i class="bi bi-trash3"></i>
+                        Delete Player
+                    </a>
+                {% endif %}
 
                 <a href="{% url 'teams:details' slug=team.slug %}"
                    class="player-action-btn player-back-btn">

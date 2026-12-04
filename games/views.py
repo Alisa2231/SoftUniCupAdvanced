@@ -1,6 +1,8 @@
 from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import render, redirect, get_object_or_404
-from django.views.generic import ListView
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, DetailView, DeleteView
 
 from games.forms import UpcomingGameAddForm, UpcomingGameUpdateForm, FinishedGameForm, FinishedGameUpdateForm
 from games.models import Game
@@ -20,30 +22,41 @@ from teams.models import Team
 class GamesListView(ListView):
     model = Game
     template_name = 'games/game_list.html'
-    upcoming_games = Game.objects.filter(status='UP').select_related('host_team', 'guest_team').order_by(
-        'date_and_time')
-    finished_games = Game.objects.filter(status='F').select_related('host_team', 'guest_team').order_by('date_and_time')
-    extra_context = {
-        'page_title': 'Games | SoftUni Cup',
-        'upcoming_games': upcoming_games,
-        'finished_games': finished_games,
-    }
 
-@login_required
-@permission_required('games.add_game', raise_exception=True)
-def game_add_view(request):
-    if request.method == 'POST':
-        form = UpcomingGameAddForm(request.POST)
-        if form.is_valid():
-            game = form.save(commit=False)
-            game.status = 'UP'
-            game.save()
-            return redirect('games:list')
-    else:
-        form = UpcomingGameAddForm()
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['upcoming_games'] = Game.objects.filter(status='UP').select_related('host_team', 'guest_team').order_by(
+            'date_and_time')
+        context['finished_games'] = Game.objects.filter(status='F').select_related('host_team', 'guest_team').order_by('date_and_time')
+        return context
 
-    context = {'form': form, 'page_title': 'Add Game | SoftUni Cup'}
-    return render(request, 'games/add_game.html', context)
+# @login_required
+# @permission_required('games.add_game', raise_exception=True)
+# def game_add_view(request):
+#     if request.method == 'POST':
+#         form = UpcomingGameAddForm(request.POST)
+#         if form.is_valid():
+#             game = form.save(commit=False)
+#             game.status = 'UP'
+#             game.save()
+#             return redirect('games:list')
+#     else:
+#         form = UpcomingGameAddForm()
+#
+#     context = {'form': form, 'page_title': 'Add Game | SoftUni Cup'}
+#     return render(request, 'games/add_game.html', context)
+
+class GameAddView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = Game
+    form_class = UpcomingGameAddForm
+    template_name = 'games/add_game.html'
+    extra_context = {'page_title': 'Add Game | SoftUni Cup'}
+    success_url = reverse_lazy('games:list')
+    permission_required = 'games.add_game'
+
+    def form_valid(self, form):
+        form.instance.status = 'UP'
+        return super().form_valid(form)
 
 @login_required
 @permission_required('games.change_game', raise_exception=True)
@@ -91,21 +104,35 @@ def correct_result_view(request, slug):
     context = {'form': form, 'game': game, 'page_title': 'Update Finished Game | SoftUni Cup'}
     return render(request, 'games/correct_result.html', context)
 
-@login_required
-@permission_required('games.delete_game', raise_exception=True)
-def game_delete_view(request, slug):
-    game = get_object_or_404(Game, slug=slug)
-    if request.method == 'POST':
-        game.delete()
-        return redirect('games:list')
+# @login_required
+# @permission_required('games.delete_game', raise_exception=True)
+# def game_delete_view(request, slug):
+#     game = get_object_or_404(Game, slug=slug)
+#     if request.method == 'POST':
+#         game.delete()
+#         return redirect('games:list')
+#
+#     context = {'game': game, 'page_title': 'Delete Game | SoftUni Cup'}
+#     return render(request, 'games/delete_game.html', context)
 
-    context = {'game': game, 'page_title': 'Delete Game | SoftUni Cup'}
-    return render(request, 'games/delete_game.html', context)
+class GameDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    template_name = 'games/delete_game.html'
+    extra_context = {'page_title': 'Delete Game | SoftUni Cup'}
+    model = Game
+    context_object_name = 'game'
+    success_url = reverse_lazy('games:list')
+    permission_required = 'games.delete_game'
 
-def game_details_view(request, slug):
-    game = get_object_or_404(Game.objects.select_related('host_team', 'guest_team'), slug=slug)
-    context = {'game': game, 'page_title': 'Game Details | SoftUni Cup'}
-    return render(request, 'games/game_details.html', context)
+# def game_details_view(request, slug):
+#     game = get_object_or_404(Game.objects.select_related('host_team', 'guest_team'), slug=slug)
+#     context = {'game': game, 'page_title': 'Game Details | SoftUni Cup'}
+#     return render(request, 'games/game_details.html', context)
+
+class GameDetailsView(DetailView):
+    template_name = 'games/game_details.html'
+    context_object_name = 'game'
+    queryset = Game.objects.select_related('host_team', 'guest_team')
+    extra_context = {'page_title': 'Game Details | SoftUni Cup'}
 
 def standings_view(request):
     teams = Team.objects.all()

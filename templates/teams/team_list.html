@@ -17,11 +17,13 @@
                 </p>
             </div>
 
-            <a href="{% url 'teams:add' %}" class="btn btn-accent btn-lg">
-                <i class="bi bi-plus-lg me-2"></i>
-                Register New Team
-                <i class="bi bi-arrow-right ms-2"></i>
-            </a>
+            {% if user.is_authenticated and perms.teams.add_team %}
+                <a href="{% url 'teams:add' %}" class="btn btn-accent btn-lg">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Register New Team
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            {% endif %}
         </div>
 
         <div class="teams-grid">
