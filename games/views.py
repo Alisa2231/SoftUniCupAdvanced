@@ -1,20 +1,36 @@
+from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.generic import ListView
 
 from games.forms import UpcomingGameAddForm, UpcomingGameUpdateForm, FinishedGameForm, FinishedGameUpdateForm
 from games.models import Game
 from teams.models import Team
 
 
-def games_list_view(request):
-    upcoming_games = Game.objects.filter(status='UP').select_related('host_team', 'guest_team').order_by('date_and_time')
+# def games_list_view(request):
+#     upcoming_games = Game.objects.filter(status='UP').select_related('host_team', 'guest_team').order_by('date_and_time')
+#     finished_games = Game.objects.filter(status='F').select_related('host_team', 'guest_team').order_by('date_and_time')
+#     context = {
+#         'page_title': 'Games | SoftUni Cup',
+#         'upcoming_games': upcoming_games,
+#         'finished_games': finished_games,
+#     }
+#     return render(request, 'games/game_list.html', context)
+
+class GamesListView(ListView):
+    model = Game
+    template_name = 'games/game_list.html'
+    upcoming_games = Game.objects.filter(status='UP').select_related('host_team', 'guest_team').order_by(
+        'date_and_time')
     finished_games = Game.objects.filter(status='F').select_related('host_team', 'guest_team').order_by('date_and_time')
-    context = {
+    extra_context = {
         'page_title': 'Games | SoftUni Cup',
         'upcoming_games': upcoming_games,
         'finished_games': finished_games,
     }
-    return render(request, 'games/game_list.html', context)
 
+@login_required
+@permission_required('games.add_game', raise_exception=True)
 def game_add_view(request):
     if request.method == 'POST':
         form = UpcomingGameAddForm(request.POST)
@@ -29,6 +45,8 @@ def game_add_view(request):
     context = {'form': form, 'page_title': 'Add Game | SoftUni Cup'}
     return render(request, 'games/add_game.html', context)
 
+@login_required
+@permission_required('games.change_game', raise_exception=True)
 def game_update_view(request, slug):
     game = get_object_or_404(Game, slug=slug, status='UP')
     if request.method == 'POST':
@@ -42,6 +60,8 @@ def game_update_view(request, slug):
     context = {'form': form, 'game': game, 'page_title': 'Update Game | SoftUni Cup'}
     return render(request, 'games/update_game.html', context)
 
+@login_required
+@permission_required('games.change_game', raise_exception=True)
 def game_finish_view(request, slug):
     game = get_object_or_404(Game, slug=slug, status='UP')
     if request.method == 'POST':
@@ -56,6 +76,8 @@ def game_finish_view(request, slug):
     context = {'form': form, 'game': game, 'page_title': 'Finished Game | SoftUni Cup'}
     return render(request, 'games/finish_game.html', context)
 
+@login_required
+@permission_required('games.change_game', raise_exception=True)
 def correct_result_view(request, slug):
     game = get_object_or_404(Game, slug=slug, status='F')
     if request.method == 'POST':
@@ -69,6 +91,8 @@ def correct_result_view(request, slug):
     context = {'form': form, 'game': game, 'page_title': 'Update Finished Game | SoftUni Cup'}
     return render(request, 'games/correct_result.html', context)
 
+@login_required
+@permission_required('games.delete_game', raise_exception=True)
 def game_delete_view(request, slug):
     game = get_object_or_404(Game, slug=slug)
     if request.method == 'POST':

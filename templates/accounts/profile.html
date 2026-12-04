@@ -38,17 +38,18 @@
                     <dd>{{ profile_user.get_requested_role_display }}</dd>
                 </div>
                 <div>
-                    <dt>Assigned groups</dt>
-                    <dd>
-                        {% for group in profile_user.groups.all %}
-                            {{ group.name }}
-                            {% if not forloop.last %}
-                                ,
-                            {% endif %}
-                        {% empty %}
-                            None
-                        {% endfor %}
-                    </dd>
+                    <dt>Assigned permission group</dt>
+                    <dd>{{ profile_user.groups.first.name|default:"Not assigned" }}</dd>
+{#                    <dd>#}
+{#                        {% for group in profile_user.groups.all %}#}
+{#                            {{ group.name }}#}
+{#                            {% if not forloop.last %}#}
+{#                                ,#}
+{#                            {% endif %}#}
+{#                        {% empty %}#}
+{#                            None#}
+{#                        {% endfor %}#}
+{#                    </dd>#}
                 </div>
             </dl>
             <div class="account-notice">

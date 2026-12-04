@@ -6,7 +6,7 @@ from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, DetailView, UpdateView
 
 from accounts.forms import RegistrationForm, ProfileUpdateForm
-from accounts.mixins import UserIsOwnerMixin
+from accounts.mixins import UserIsProfileOwnerMixin
 
 UserModel = get_user_model()
 
@@ -28,13 +28,13 @@ class RegistrationView(CreateView):
         login(self.request, self.object)
         return response
 
-class ProfileView(LoginRequiredMixin, UserIsOwnerMixin, DetailView):
+class ProfileView(LoginRequiredMixin, UserIsProfileOwnerMixin, DetailView):
     template_name = 'accounts/profile.html'
     model = UserModel
     context_object_name = 'profile_user'
     extra_context = {'page_title': 'Profile | SoftUni Cup'}
 
-class ProfileEditView(LoginRequiredMixin, UserIsOwnerMixin, UpdateView):
+class ProfileEditView(LoginRequiredMixin, UserIsProfileOwnerMixin, UpdateView):
     model = UserModel
     form_class = ProfileUpdateForm
     template_name = 'accounts/profile_edit.html'

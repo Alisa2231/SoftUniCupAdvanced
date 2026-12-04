@@ -1,17 +1,20 @@
 # from django.shortcuts import render
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 
+from common.mixins import ObjectOwnerMixin
 from games.models import Game
 from teams.forms import TeamAddForm, TeamUpdateForm
 from teams.models import Team
 
 
-class AddTeamView(CreateView):
+class AddTeamView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     template_name = 'teams/add_team.html'
     extra_context = {'page_title': 'Register a Team | SoftUni Cup'}
     model = Team
     form_class = TeamAddForm
+    permission_required = 'teams.add_team'
 
     def get_success_url(self):
         return reverse('teams:details', kwargs={'slug': self.object.slug})
@@ -57,10 +60,11 @@ class TeamDetailsView(DetailView):
         context['players'] = self.object.players.order_by('shirt_number')
         return context
 
-class TeamUpdateView(UpdateView):
+class TeamUpdateView(LoginRequiredMixin, PermissionRequiredMixin, ObjectOwnerMixin, UpdateView):
     template_name = 'teams/update_team.html'
     model = Team
     form_class = TeamUpdateForm
+    permission_required = 'teams.change_team'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -70,9 +74,10 @@ class TeamUpdateView(UpdateView):
     def get_success_url(self):
         return reverse('teams:details', kwargs={'slug': self.object.slug})
 
-class TeamDeleteView(DeleteView):
+class TeamDeleteView(LoginRequiredMixin, PermissionRequiredMixin, ObjectOwnerMixin, DeleteView):
     template_name = 'teams/delete_team.html'
     extra_context = {'page_title': 'Delete Team | SoftUni Cup'}
     model = Team
     context_object_name = 'team'
     success_url = reverse_lazy('teams:list')
+    permission_required = 'teams.delete_team'
