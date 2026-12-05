@@ -148,10 +148,19 @@ AUTH_USER_MODEL = 'accounts.SoftUniCupUser'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend',),
+        'OPTIONS': {
+            'host': os.getenv('EMAIL_HOST'),
+            'port': int(os.getenv('EMAIL_PORT', 587)),
+            'user': os.getenv('EMAIL_HOST_USER'),
+            'username': os.getenv('EMAIL_HOST_USER'),
+            'password': os.getenv('EMAIL_HOST_PASSWORD'),
+            'use_tls': os.getenv('EMAIL_USE_TLS') == 'True',
+        }
+
     },
 }
-DEFAULT_FROM_EMAIL = 'no-reply@softunicup.com'
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL')
 
 # Celery
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL')
