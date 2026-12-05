@@ -66,60 +66,89 @@
                     {% endif %}
 
                     <!-- Read-only Matchup -->
+{#                    <section class="game-form-section">#}
+{#                        <div class="game-form-section-heading">#}
+{#                            <div class="game-form-section-icon">#}
+{#                                <i class="bi bi-shield-fill"></i>#}
+{#                            </div>#}
+{##}
+{#                            <div>#}
+{#                                <h3>Participating Teams</h3>#}
+{#                                <p>Confirm the teams before entering the score.</p>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <div class="update-game-matchup">#}
+{##}
+{#                            <!-- Host Team -->#}
+{#                            <div class="update-game-team">#}
+{#                                <div class="update-game-team-logo">#}
+{#                                    {% if game.host_team.logo %}#}
+{#                                        <img src="{{ game.host_team.logo.url }}"#}
+{#                                             alt="{{ game.host_team|capfirst }} logo">#}
+{#                                    {% else %}#}
+{#                                        <i class="bi bi-shield-fill"></i>#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{##}
+{#                                <span class="update-game-team-role">HOME</span>#}
+{#                                <h4>{{ game.host_team|capfirst }}</h4>#}
+{#                                <span class="update-game-team-city">#}
+{#                                    {{ game.host_team.city|capfirst }}#}
+{#                                </span>#}
+{#                            </div>#}
+{##}
+{#                            <div class="update-game-versus">#}
+{#                                <span>VS</span>#}
+{#                            </div>#}
+{##}
+{#                            <!-- Guest Team -->#}
+{#                            <div class="update-game-team">#}
+{#                                <div class="update-game-team-logo">#}
+{#                                    {% if game.guest_team.logo %}#}
+{#                                        <img src="{{ game.guest_team.logo.url }}"#}
+{#                                             alt="{{ game.guest_team|capfirst }} logo">#}
+{#                                    {% else %}#}
+{#                                        <i class="bi bi-shield-fill"></i>#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{##}
+{#                                <span class="update-game-team-role">AWAY</span>#}
+{#                                <h4>{{ game.guest_team|capfirst }}</h4>#}
+{#                                <span class="update-game-team-city">#}
+{#                                    {{ game.guest_team.city|capfirst }}#}
+{#                                </span>#}
+{#                            </div>#}
+{##}
+{#                        </div>#}
+{#                    </section>#}
+
+                    <!-- Disabled team fields -->
                     <section class="game-form-section">
                         <div class="game-form-section-heading">
                             <div class="game-form-section-icon">
-                                <i class="bi bi-shield-fill"></i>
+                                <i class="bi bi-lock-fill"></i>
                             </div>
-
                             <div>
-                                <h3>Participating Teams</h3>
-                                <p>Confirm the teams before entering the score.</p>
+                                <h3>Locked Teams</h3>
+                                <p>Participating teams cannot be changed when recording a result.</p>
                             </div>
                         </div>
-
-                        <div class="update-game-matchup">
-
-                            <!-- Host Team -->
-                            <div class="update-game-team">
-                                <div class="update-game-team-logo">
-                                    {% if game.host_team.logo %}
-                                        <img src="{{ game.host_team.logo.url }}"
-                                             alt="{{ game.host_team|capfirst }} logo">
-                                    {% else %}
-                                        <i class="bi bi-shield-fill"></i>
-                                    {% endif %}
-                                </div>
-
-                                <span class="update-game-team-role">HOME</span>
-                                <h4>{{ game.host_team|capfirst }}</h4>
-                                <span class="update-game-team-city">
-                                    {{ game.host_team.city|capfirst }}
-                                </span>
+                        <div class="row g-3">
+                            <div class="col-md-6 game-form-field">
+                                <label for="{{ form.host_team.id_for_label }}">Host Team</label>
+                                {{ form.host_team }}
+                                {% for error in form.host_team.errors %}
+                                    <p class="game-form-field-error" role="alert">{{ error }}</p>
+                                {% endfor %}
                             </div>
-
-                            <div class="update-game-versus">
-                                <span>VS</span>
+                            <div class="col-md-6 game-form-field">
+                                <label for="{{ form.guest_team.id_for_label }}">Guest Team</label>
+                                {{ form.guest_team }}
+                                {% for error in form.guest_team.errors %}
+                                    <p class="game-form-field-error" role="alert">{{ error }}</p>
+                                {% endfor %}
                             </div>
-
-                            <!-- Guest Team -->
-                            <div class="update-game-team">
-                                <div class="update-game-team-logo">
-                                    {% if game.guest_team.logo %}
-                                        <img src="{{ game.guest_team.logo.url }}"
-                                             alt="{{ game.guest_team|capfirst }} logo">
-                                    {% else %}
-                                        <i class="bi bi-shield-fill"></i>
-                                    {% endif %}
-                                </div>
-
-                                <span class="update-game-team-role">AWAY</span>
-                                <h4>{{ game.guest_team|capfirst }}</h4>
-                                <span class="update-game-team-city">
-                                    {{ game.guest_team.city|capfirst }}
-                                </span>
-                            </div>
-
                         </div>
                     </section>
 

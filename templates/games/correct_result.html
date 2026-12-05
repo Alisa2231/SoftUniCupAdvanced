@@ -65,6 +65,35 @@
                         </div>
                     {% endif %}
 
+                    <!-- Disabled team fields -->
+                    <section class="game-form-section">
+                        <div class="game-form-section-heading">
+                            <div class="game-form-section-icon">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <div>
+                                <h3>Locked Teams</h3>
+                                <p>Participating teams cannot be changed when correcting a result.</p>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6 game-form-field">
+                                <label for="{{ form.host_team.id_for_label }}">Host Team</label>
+                                {{ form.host_team }}
+                                {% for error in form.host_team.errors %}
+                                    <p class="game-form-field-error" role="alert">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6 game-form-field">
+                                <label for="{{ form.guest_team.id_for_label }}">Guest Team</label>
+                                {{ form.guest_team }}
+                                {% for error in form.guest_team.errors %}
+                                    <p class="game-form-field-error" role="alert">{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </section>
+
                     <!-- Editable Corrected Score -->
                     <section class="game-form-section">
 

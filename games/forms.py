@@ -33,18 +33,21 @@ class UpcomingGameUpdateForm(UpcomingGameBaseForm):
         fields = ['location', 'date_and_time', 'referee']
 
 class FinishedGameBaseForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['host_team'].disabled = True
+        self.fields['guest_team'].disabled = True
+        self.fields['goals_host'].required = True
+        self.fields['goals_guest'].required = True
+
     class Meta:
         model = Game
-        fields = ['goals_host', 'goals_guest']
+        fields = ['host_team', 'guest_team', 'goals_host', 'goals_guest']
         error_messages = {
             'goals_host': {'required': 'Please enter the number of goals the host team scored.'},
             'goals_guest': {'required': 'Please enter the number of goals the guest team scored.'}
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields['goals_host'].required = True
-        self.fields['goals_guest'].required = True
 
 class FinishedGameForm(FinishedGameBaseForm):
     ...
