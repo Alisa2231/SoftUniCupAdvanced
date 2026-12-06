@@ -1,4 +1,5 @@
 {% extends 'common/base.html' %}
+{% load custom_filters %}
 {% load static %}
 
 {% block content %}
@@ -106,7 +107,7 @@
                                         {% if stats.goal_difference > 0 %}standings-positive
                                         {% elif stats.goal_difference < 0 %}standings-negative
                                         {% endif %}">
-                                        {% if stats.goal_difference > 0 %}+{% endif %}{{ stats.goal_difference }}
+                                        {{ stats.goal_difference|goal_difference }}
                                     </span>
                                 </td>
 
