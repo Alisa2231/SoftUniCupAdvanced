@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server error | SoftUni Cup</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0d192b; }
 /* ========================================
    404 PAGE - SOFTUNI CUP
 ======================================== */
@@ -273,3 +282,64 @@
         margin-top: 45px;
     }
 }
+.error-page { min-height: 100vh; }
+</style>
+</head>
+<body>
+
+<main class="error-page">
+    <div class="error-page-container">
+
+        <!-- Decorative Background Elements -->
+        <div class="error-decoration error-decoration-one"></div>
+        <div class="error-decoration error-decoration-two"></div>
+
+        <div class="error-content">
+
+            <!-- Football Icon -->
+            <div class="error-football">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5m0 3v1"/></svg>
+            </div>
+
+            <!-- Error Code -->
+            <div class="error-code" aria-label="Error 500">
+                <span>5</span>
+                <span class="error-code-zero">0</span>
+                <span>0</span>
+            </div>
+
+            <!-- Message -->
+            <div class="error-message">
+                <p class="error-eyebrow">
+                    
+                    SERVER ERROR
+                </p>
+
+                <h1>An unexpected stoppage in play!</h1>
+
+                <p class="error-description">
+                    Something went wrong on our side. Please try again later.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="error-actions">
+                <a href="/" class="error-home-button">
+                    
+                    Back to Homepage
+                </a>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="error-bottom-note">
+                
+                <span>SOFTUNI CUP</span>
+                
+            </div>
+
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

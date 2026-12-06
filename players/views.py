@@ -1,31 +1,13 @@
-from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
-from django.core.exceptions import PermissionDenied
-from django.shortcuts import render, get_object_or_404, redirect
-from django.urls import reverse, reverse_lazy
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from django.views.generic import CreateView, UpdateView, DeleteView, DetailView
 
-# from common.mixins import UserIsTeamOwnerMixin
+from common.mixins import UserIsTeamOwnerMixin
 from players.forms import PlayerAddForm, PlayerUpdateForm
 from players.models import Player
 from teams.models import Team
 
-
-# def player_add_view(request, team_slug):
-#     team = get_object_or_404(Team, slug=team_slug)
-#
-#     if request.method == 'POST':
-#         form = PlayerAddForm(request.POST, request.FILES, team=team)
-#         if form.is_valid():
-#             player = form.save(commit=False)
-#             player.team = team
-#             player.save()
-#             return redirect('teams:details', slug=team_slug)
-#     else:
-#         form = PlayerAddForm(team=team)
-#
-#     context = {'form': form, 'team': team, 'page_title': f'Add Player to {team.name} | SoftUni Cup'}
-#     return render(request, 'players/add_player.html', context)
 
 class PlayerAddView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin, CreateView):
     model = Player
@@ -71,47 +53,62 @@ class PlayerAddView(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestM
             kwargs={'slug': self.kwargs['team_slug']}
         )
 
-@login_required
-@permission_required('players.change_player', raise_exception=True)
-def player_edit_view(request, team_slug, pk):
-    team = get_object_or_404(Team, slug=team_slug)
-    player = get_object_or_404(Player, team=team, pk=pk)
 
-    user = request.user
-    if not (user.is_superuser or user.groups.filter(name='Staff').exists() or user.pk == team.owner_id):
-        raise PermissionDenied
+class PlayerUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UserIsTeamOwnerMixin, UpdateView):
+    model = Player
+    form_class = PlayerUpdateForm
+    template_name = 'players/update_player.html'
+    context_object_name = 'player'
+    permission_required = 'players.change_player'
 
-    if request.method == 'POST':
-        form = PlayerUpdateForm(request.POST, request.FILES, instance=player, team=team)
-        if form.is_valid():
-            form.save()
-            return redirect('players:details', team_slug=team_slug, pk=pk)
-    else:
-        form = PlayerUpdateForm(instance=player, team=team)
+    def get_queryset(self):
+        return Player.objects.filter(team__slug=self.kwargs['team_slug']).select_related('team')
 
-    context = {'form': form, 'team': team, 'player': player, 'page_title': f'Update Player {player.first_name} {player.last_name} | SoftUni Cup'}
-    return render(request, 'players/update_player.html', context)
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['team'] = self.object.team
+        return kwargs
 
-@login_required
-@permission_required('players.delete_player', raise_exception=True)
-def player_delete_view(request, team_slug, pk):
-    team = get_object_or_404(Team, slug=team_slug)
-    player = get_object_or_404(Player, team=team, pk=pk)
 
-    user = request.user
-    if not (user.is_superuser or user.groups.filter(name='Staff').exists() or user.pk == team.owner_id):
-        raise PermissionDenied
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['team'] = self.object.team
+        context['page_title'] = f"Update Player {self.object.first_name} {self.object.last_name} | SoftUni Cup"
+        return context
 
-    if request.method == 'POST':
-        player.delete()
-        return redirect('teams:details', slug=team_slug)
+    def get_success_url(self):
+        return reverse('players:details', kwargs={'team_slug': self.object.team.slug, 'pk': self.object.pk})
 
-    context = {'team': team, 'player': player, 'page_title': f'Delete Player {player.first_name} {player.last_name} | SoftUni Cup'}
-    return render(request, 'players/delete_player.html', context)
 
-def player_details_view(request, team_slug, pk):
-    team = get_object_or_404(Team, slug=team_slug)
-    player = get_object_or_404(Player, team=team, pk=pk)
+class PlayerDeleteView(LoginRequiredMixin, PermissionRequiredMixin, UserIsTeamOwnerMixin, DeleteView):
+    model = Player
+    context_object_name = 'player'
+    permission_required = 'players.delete_player'
+    template_name = 'players/delete_player.html'
 
-    context = {'team': team, 'player': player, 'page_title': f'Player Details for {player.first_name} {player.last_name} | SoftUni Cup'}
-    return render(request, 'players/player_details.html', context)
+    def get_queryset(self):
+        return Player.objects.filter(team__slug=self.kwargs['team_slug']).select_related('team')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['team'] = self.object.team
+        context['page_title'] = f"Delete Player {self.object.first_name} {self.object.last_name} | SoftUni Cup"
+        return context
+
+    def get_success_url(self):
+        return reverse('teams:details', kwargs={'slug': self.object.team.slug})
+
+
+class PlayerDetailsView(DetailView):
+    model = Player
+    context_object_name = 'player'
+    template_name = 'players/player_details.html'
+
+    def get_queryset(self):
+        return Player.objects.filter(team__slug=self.kwargs['team_slug']).select_related('team')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['team'] = self.object.team
+        context['page_title'] = f'Player Details for {self.object.first_name} {self.object.last_name} | SoftUni Cup'
+        return context
