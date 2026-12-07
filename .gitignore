@@ -151,6 +151,8 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
 env/
@@ -224,3 +226,7 @@ __marimo__/
 
 # Django uploaded media
 /media/
+
+# Deployment
+/staticfiles/
+*.pem

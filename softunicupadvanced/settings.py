@@ -27,7 +27,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -131,10 +131,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static',]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 LOGIN_REDIRECT_URL = 'home'
@@ -152,7 +153,6 @@ MAILERS = {
         'OPTIONS': {
             'host': os.getenv('EMAIL_HOST'),
             'port': int(os.getenv('EMAIL_PORT', 587)),
-            'user': os.getenv('EMAIL_HOST_USER'),
             'username': os.getenv('EMAIL_HOST_USER'),
             'password': os.getenv('EMAIL_HOST_PASSWORD'),
             'use_tls': os.getenv('EMAIL_USE_TLS') == 'True',
