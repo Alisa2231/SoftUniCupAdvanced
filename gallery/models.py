@@ -1,5 +1,4 @@
 from django.contrib.auth import get_user_model
-from django.core.validators import FileExtensionValidator
 from django.db import models
 
 from common.validators import validate_file_size

@@ -5,9 +5,6 @@ from common.validators import validate_file_size
 from players.validators import min_age, max_age
 
 
-# from django.utils.text import slugify
-
-
 class Player(models.Model):
     class Positions(models.TextChoices):
         GK = 'GK', "Goalkeeper"
@@ -38,9 +35,7 @@ class Player(models.Model):
     secondary_position = models.CharField(max_length=3, choices = Positions, null=True, blank=True)
     preferred_foot = models.CharField(max_length=1, choices = PreferredFoot, null=True, blank=True)
     height = models.PositiveIntegerField(validators=[MinValueValidator(0)], null=True, blank=True)
-    # weight = models.PositiveIntegerField(null=True, blank=True)
     image = models.ImageField(upload_to='players/', null=True, blank=True, validators=[validate_file_size])
-    # slug = models.SlugField(unique=True, editable=False)
     team = models.ForeignKey('teams.Team', on_delete=models.CASCADE, related_name='players', editable=False)
 
     class Meta:
@@ -52,10 +47,6 @@ class Player(models.Model):
                     'This shirt number is already taken by another player on this team.'),
             )
         ]
-
-    # def save(self, *args, **kwargs):
-    #     self.slug = slugify(f'{self.first_name}-{self.last_name}-{self.shirt_number}-{self.team}')
-    #     super().save(*args, **kwargs)
 
     def __str__(self):
         return f'{self.first_name} {self.last_name}'

@@ -408,7 +408,7 @@ Built for the love of football.
 
 ## License
 
-This project was created for educational purposes. No additional open-source license is asserted in this README.
+This project was created for educational purposes.
 
 ## Live Demo
 

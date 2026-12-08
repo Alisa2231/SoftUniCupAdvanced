@@ -22,10 +22,6 @@ class TeamModelTests(TestCase):
 
         self.assertIn('established_year', error.exception.message_dict)
 
-    # def test_coach_email_allows_blank_field(self):
-    #     self.team.coach_email = None
-    #     self.team.full_clean()
-
     def test_creates_correct_slug_field(self):
         slug = slugify(f'{self.team.name}-{self.team.city}')
         self.team.save()
